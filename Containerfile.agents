@@ -62,7 +62,7 @@ RUN \
       && { \
         echo 'Types: deb'; \
         echo 'URIs: https://download.docker.com/linux/debian'; \
-        echo "Suites: $(. /etc/os-release && echo \"${VERSION_CODENAME}\")"; \
+        echo "Suites: $(. /etc/os-release && echo "${VERSION_CODENAME}")"; \
         echo 'Components: stable'; \
         echo "Architectures: $(dpkg --print-architecture)"; \
         echo 'Signed-By: /etc/apt/keyrings/docker.asc'; \
