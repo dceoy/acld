@@ -62,7 +62,7 @@ RUN \
       && { \
         echo 'Types: deb'; \
         echo 'URIs: https://download.docker.com/linux/debian'; \
-        echo "Suites: $(. /etc/os-release && echo \"${VERSION_CODENAME}\")"; \
+        echo "Suites: $(. /etc/os-release && echo "${VERSION_CODENAME}")"; \
         echo 'Components: stable'; \
         echo "Architectures: $(dpkg --print-architecture)"; \
         echo 'Signed-By: /etc/apt/keyrings/docker.asc'; \
@@ -71,11 +71,13 @@ RUN \
       && apt-get -yqq install --no-install-recommends --no-install-suggests \
         containerd.io docker-buildx-plugin docker-ce docker-ce-cli docker-compose-plugin gh
 
-# Oracle requires Node.js 24 or later.
+# Oracle requires Node.js 24 or later. Debian's node-corepack, which arrives with
+# the desktop packages, already owns /usr/bin/corepack, so let NodeSource replace it.
 # hadolint ignore=DL3008,DL3009,DL3016
 RUN \
       curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
-      && apt-get -yqq install --no-install-recommends --no-install-suggests nodejs \
+      && apt-get -yqq install --no-install-recommends --no-install-suggests \
+        -o Dpkg::Options::='--force-overwrite' nodejs \
       && npm install --global @steipete/oracle \
       && npm cache clean --force \
       && node --version \
@@ -233,6 +235,7 @@ RUN \
 
 # hadolint ignore=DL3059
 RUN \
+      --mount=type=secret,id=GH_TOKEN,env=GH_TOKEN \
       mkdir -p "${HOME}/.playwright" \
       && gh skill install microsoft/playwright-cli playwright-cli \
       && gh skill install vercel-labs/agent-browser agent-browser \

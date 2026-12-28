@@ -39,7 +39,7 @@ container registry login dhi.io
 ```
 
 For GitHub Actions, configure the repository secret `DOCKER_TOKEN` with a Docker Hub access token.
-The CI uses `GITHUB_TOKEN` for GHCR publishing and `DOCKER_TOKEN` only for the DHI source registry.
+The CI uses `GITHUB_TOKEN` for GHCR publishing and for installing agent skills during the build, and `DOCKER_TOKEN` only for the DHI source registry.
 The shared build workflow must support `login-dhi` and `DOCKER_TOKEN` (see `dceoy/gha-for-devops#1143`).
 
 ## Quick start
